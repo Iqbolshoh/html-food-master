@@ -1,280 +1,124 @@
-# 🍕 FoodMaster | Onlayn Taomlar Sayti
+# 🍕 FoodMaster — Online Food Ordering Page
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![FontAwesome](https://img.shields.io/badge/FontAwesome-6.5.1-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white)](https://fontawesome.com/)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Font Awesome](https://img.shields.io/badge/Font_Awesome-6.5.1-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-> **"Eng mazali taomlar, bir bosish uzoqligida"** | Onlayn taom buyurtma berish tizimi
+**FoodMaster** is a single-page restaurant website for a fictional Tashkent kitchen: browse a menu of 33 dishes, filter by category, fill a cart that survives page reloads, and send the order through a contact form. It is plain HTML, CSS and vanilla JavaScript — no build step, no framework, no backend.
 
-![FoodMaster Preview](https://via.placeholder.com/1200x630/ff6b35/ffffff?text=FoodMaster)
+The interface is in Uzbek (new Latin alphabet: ö, ğ, ş, ç) and all prices are in Uzbek söm.
 
-## ✨ Live Demo
+![FoodMaster — home](screenshots/desktop-home.webp)
 
-🔗 [View Live Demo](https://your-username.github.io/foodmaster/)
+## ✨ Features
 
-## 🎯 Loyiha Haqida
+| | Feature | Details |
+|---|---|---|
+| 🍽️ | **Menu** | 33 dishes with photo, description, price and rating, rendered from one array in `script.js` |
+| 🏷️ | **Categories & filters** | 5 categories (breakfast, lunch, dinner, drinks, desserts) + "all"; category cards show dish counts and stay in sync with the filter buttons |
+| 🛒 | **Cart sidebar** | Add, increase, decrease, remove; live line totals, grand total and badge count |
+| 💾 | **localStorage** | The cart is saved as `[{ id, qty }]` and validated on load — unknown dishes are dropped, quantities are capped at 99, broken JSON is ignored; names and prices always come from the menu, never from storage. Open tabs stay in sync |
+| 📝 | **Checkout → contact form** | "Buyurtma beriş" copies the order (items, quantities, total) into the form; the form validates name, email, optional Uzbek phone number (`+998 90 123 45 67`) and message |
+| 🔢 | **Animated counters** | Hero stats count up when they scroll into view; the dish counter always equals the real menu size |
+| 🔔 | **Toasts** | Confirmation on every add-to-cart and on checkout |
+| 📱 | **Responsive** | Hamburger menu under 900 px, single-column layout on phones, no horizontal scroll at 360 px |
+| ♿ | **Accessibility** | Real `<button>`s with aria labels, `aria-live` toast and form status, focus outlines, Escape closes the cart and menu, `prefers-reduced-motion` respected |
 
-**FoodMaster** — bu zamonaviy va interaktiv onlayn taomlar sayti bo'lib, foydalanuvchilarga:
+> **Note:** there is no server. Sending the form is simulated in the browser (a short delay, then a success message and an emptied cart). Connect `handleContactSubmit()` in `script.js` to your own API or Telegram bot to receive real orders.
 
-- 🍽️ **Menyu bilan tanishish**
-- 🛒 **Taomlarni savatchaga qo'shish**
-- 📞 **Buyurtma berish**
-- ⭐ **Mashhur taomlarni ko'rish**
+## 📸 Screenshots
 
-imkoniyatlarini taqdim etadi.
+| Menu with filters | Cart sidebar |
+|---|---|
+| ![Menu](screenshots/desktop-menu.webp) | ![Cart](screenshots/desktop-cart.webp) |
 
-### Asosiy Maqsadlar:
-- 🍔 Restoran yoki oshxona uchun onlayn menyu
-- 🛍️ Oddiy va qulay buyurtma berish tizimi
-- 📱 Barcha qurilmalarda mukammal ko'rinish
-- 💰 Real vaqtda savatcha hisobi
+| Order copied into the contact form |
+|---|
+| ![Contact form](screenshots/desktop-contact.webp) |
 
-## 🚀 Asosiy Xususiyatlar
+| Mobile home | Mobile menu (desserts) | Mobile cart | Mobile navigation |
+|---|---|---|---|
+| ![Mobile home](screenshots/mobile-home.webp) | ![Mobile menu](screenshots/mobile-menu.webp) | ![Mobile cart](screenshots/mobile-cart.webp) | ![Mobile navigation](screenshots/mobile-nav.webp) |
 
-| Xususiyat | Tavsif |
-|-----------|--------|
-| 🎨 **Zamonaviy Dizayn** | Gradientlar va chiroyli animatsiyalar |
-| 📱 **To'liq Responsive** | Telefon, planshet va kompyuterda mukammal |
-| 🍕 **30+ Taomlar** | Turli kategoriyalardagi mazali taomlar |
-| 🏷️ **Kategoriya Filtri** | Nonushta, tushlik, kechki ovqat va boshqalar |
-| 🛒 **Savatcha Tizimi** | Taomlarni qo'shish, o'chirish, miqdor o'zgartirish |
-| 💰 **Real Vaqtda Hisoblash** | Jami summa avtomatik hisoblanadi |
-| 💾 **LocalStorage** | Savatcha ma'lumotlari saqlanadi |
-| 🔢 **Animated Counter** | Statistikalar silliq ortadi |
-| 🎭 **Floating Animatsiyalar** | Interaktiv hover effektlar |
-| 📞 **Kontakt Forma** | Mijozlar bilan bog'lanish |
-| 🍔 **6 ta Kategoriya** | Nonushta, tushlik, kechki ovqat, ichimliklar, shirinliklar |
-| ⭐ **Reyting Tizimi** | Taomlar reytingi ko'rsatilgan |
+## 🍲 Menu at a glance
 
-## 📚 Bo'limlar
+| Category | Dishes | Examples | Price range |
+|---|---|---|---|
+| 🍳 Nonuşta (breakfast) | 6 | Quymoq, Avokado tost, Oilaviy nonuşta | 22 000 – 95 000 söm |
+| 🍚 Tuşlik (lunch) | 7 | Oş, Lağmon, Şörva, Somsa | 9 000 – 55 000 söm |
+| 🍢 Keçki ovqat (dinner) | 7 | Şaşlik, Ribay steyk, Losos baliq | 18 000 – 145 000 söm |
+| 🥤 Içimliklar (drinks) | 7 | Kapuçino, Smuzi, Mevali şarbat | 9 000 – 26 000 söm |
+| 🍰 Şirinliklar (desserts) | 6 | Şokoladli tort, Tiramisu, Muzqaymoq | 12 000 – 34 000 söm |
 
-| Bo'lim | Tavsif |
-|--------|--------|
-| **Hero** | Sayt haqida qisqacha va statistikalar |
-| **Categories** | Taom kategoriyalari (6 ta) |
-| **Menu** | Barcha taomlar ro'yxati (filter bilan) |
-| **About** | Kompaniya haqida ma'lumot |
-| **Contact** | Manzil va bog'lanish formasi |
-| **Cart** | Savatcha (sidebar) |
+Dish photos are loaded from Unsplash; if one fails to load, the card shows the dish emoji instead.
 
-## 🍽️ Taomlar Kategoriyalari
+## 📂 Project structure
 
-| Kategoriya | Tavsif | Misollar |
-|------------|--------|----------|
-| 🍳 Nonushta | Ertalabki taomlar | Omelet, Pishiriq, Sariyog' |
-| 🍜 Tushlik | Asosiy taomlar | Osh, Manti, Sho'rva |
-| 🍽️ Kechki ovqat | Kechki taomlar | Kabob, Lag'mon, Beshbarmoq |
-| 🥤 Ichimliklar | Sovuq va issiq ichimliklar | Choy, Kofe, Smoothie |
-| 🍰 Shirinliklar | Desertlar | Tort, Ice cream, Halva |
-
-## 📊 Statistikalar
-
-| Statistika | Qiymat |
-|------------|--------|
-| Taomlar soni | 30+ |
-| Oshpazlar | 15+ |
-| Mijozlar | 5000+ |
-| Kategoriyalar | 6 ta |
-
-## 🛒 Savatcha Tizimi
-
-| Funksiya | Tavsif |
-|----------|--------|
-| **Qo'shish** | Taomni savatchaga qo'shish |
-| **O'chirish** | Taomni savatchadan olib tashlash |
-| **Miqdor** | ± tugmalari bilan miqdorni o'zgartirish |
-| **Jami hisob** | Avtomatik jami summa hisoblash |
-| **LocalStorage** | Sahifa yangilansa ham saqlanadi |
-| **Toast notification** | Qo'shilganda bildirishnoma |
-
-## 🎨 Rang Palitrasi
-
-| Rang | Hex | Qo'llanishi |
-|------|-----|-------------|
-| To'q sariq | `#ff6b35` | Asosiy accent, tugmalar |
-| Oltin | `#facc15` | Gradient ikkinchi rang |
-| Qizil | `#ef4444` | Gradient uchinchi rang |
-| Och sariq | `#fff8f0` | Asosiy fon |
-| Oq | `#ffffff` | Kartochkalar fon |
-| To'q ko'k | `#1a1a2e` | Footer fon |
-| Kulrang | `#666666` | Yordamchi matn |
-
-## 📂 Fayl Tuzilmasi
-```bash
-foodmaster/
-│
-├── index.html # Asosiy HTML fayl
-├── style.css # Stil va animatsiyalar
-├── script.js # JavaScript logika (30+ taom)
-├── README.md # Loyiha hujjati
+```text
+html-food-master/
+├── index.html        # Page markup: navbar, hero, categories, menu, about, contact, cart sidebar, footer
+├── style.css         # All styles, animations and breakpoints
+├── script.js         # Menu data, rendering, filters, cart + localStorage, counters, toast, form validation
+├── screenshots/      # WebP screenshots used in this README
+├── LICENSE
+└── README.md
 ```
 
-## 🚀 Ishga Tushirish
-
-### Lokal Kompyuterda
+## 🚀 Getting started
 
 ```bash
-# 1. Repositoryni klonlash
-git clone https://github.com/Iqbolshoh/foodmaster.git
+git clone https://github.com/Iqbolshoh/html-food-master.git
+cd html-food-master
+python3 -m http.server 8000   # or just open index.html in a browser
 ```
 
-## 2. Papkaga o'tish
-cd foodmaster
+Then open <http://localhost:8000>. Fonts, icons and photos come from CDNs, so an internet connection is needed for the full look.
 
-## 3. index.html ni ochish
-open index.html
-## yoki
-start index.html   # Windows
+## 🔧 Customisation
 
+**Add a dish** — append an object to `menuItems` in `script.js` (ids must be unique):
 
-## 🚀 Ishga Tushirish
-
-### Lokal Kompyuterda
-
-```bash
-# 1. Repositoryni klonlash
-git clone https://github.com/Iqbolshoh/foodmaster.git
+```js
+{ id: 34, name: 'Manti', category: 'lunch', price: 36000, emoji: '🥟', rating: 4.8,
+  desc: 'Buğda pişirilgan göştli manti', image: img('<unsplash-photo-id>') },
 ```
 
-## 2. Papkaga o'tish
-cd foodmaster
+**Add a category** — add it to `categories` in `script.js` (id, name, Font Awesome icon) and a matching button in `.menu-filters` in `index.html`:
 
-## 3. index.html ni ochish
-open index.html
-## yoki
-start index.html   # Windows
-
-## GitHub Pages'ga Yuklash
-## 1. Repository yaratish
-git init
-git add .
-git commit -m "Initial commit: FoodMaster online food website"
-
-## 2. Remote qo'shish
-git remote add origin https://github.com/Iqbolshoh/foodmaster.git
-
-## 3. Push qilish
-git branch -M main
-git push -u origin main
-
-## 4. GitHub Pages'ni yoqish
-Settings → Pages → Branch: main → / (root) → Save
-
-## 🔧 Moslashtirish
-## Yangi Taom Qo'shish
-script.js dagi menuItems massiviga qo'shing:
-```bash
-{
-    id: 31,
-    name: "Taom nomi",
-    category: "lunch",  // breakfast, lunch, dinner, drinks, desserts
-    price: 35000,
-    desc: "Taom haqida qisqacha",
-    image: "rasm_url",
-    rating: 4.5
-}
-```
-## Yangi Kategoriya Qo'shish
-index.html dagi .menu-filters ga qo'shing:
-
-```bash
-<button class="filter-btn" data-category="newcategory">Yangi kategoriya</button>
+```html
+<button class="filter-btn" data-category="salads">Salatlar</button>
 ```
 
-## 👨‍💻 Author
+**Change the currency label** — edit `CURRENCY` in `script.js`.
 
-**Iqbolshoh Ilhomjonov**
+## 🎨 Colour palette
 
-🚀 Full-Stack Developer
-
-🌍 Uzbekistan, Samarqand
-
-🌐 https://iqbolshoh.uz/
-
-💼 Freelancer & Web Developer
-
-📈 4+ Years of Experience Building Modern Websites
-
----
-
-## ⭐ Support
-
-If you like this project, don't forget to leave a star ⭐ on GitHub. Your support helps motivate the development of more open-source projects.
-
-Thank you for visiting this repository!
-
+| Colour | Hex | Used for |
+|---|---|---|
+| Orange | `#ff6b35` | Accent, buttons, prices |
+| Gold | `#facc15` | Gradient second stop |
+| Red | `#ef4444` | Gradient third stop, errors |
+| Cream | `#fff8f0` | Page background |
+| Navy | `#1a1a2e` | Text, footer |
 
 ## 📜 License
 
-This project is open-source and available under the **MIT License**.
-
-## 🤝 Contributing
-
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+Released under the [MIT License](LICENSE). © 2026 Iqbolshoh Ilhomjonov.
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
-
 <div align="center">
-  <table>
-    <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
 
+[![Email](https://img.shields.io/badge/Email-iilhomjonov777%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
+[![Phone](https://img.shields.io/badge/Phone-%2B998%2099%20779%2093%2033-34A853?style=for-the-badge&logo=phone&logoColor=white)](tel:+998997799333)
+[![GitHub](https://img.shields.io/badge/GitHub-iqbolshoh-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-iqbolshoh-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
+[![Telegram](https://img.shields.io/badge/Telegram-%2B998997799333-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-%2B998997799333-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
+[![Instagram](https://img.shields.io/badge/Instagram-iqbolshoh.dev-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
+[![X](https://img.shields.io/badge/X-iqbolshoh__dev-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
+[![YouTube](https://img.shields.io/badge/YouTube-iqbolshoh__dev-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
+
+</div>
