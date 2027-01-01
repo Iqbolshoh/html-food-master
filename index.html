@@ -4,9 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FoodMaster | Taomlar dunyosiga sayohat</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="FoodMaster — onlayn taom buyurtma qiliş: menyu, kategoriyalar, savatça va buyurtma formasi.">
+    <meta name="theme-color" content="#ff6b35">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%95%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -19,21 +24,21 @@
                 <span>Food<span class="accent">Master</span></span>
             </div>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link active">Bosh sahifa</a></li>
+                <li><a href="#home" class="nav-link active">Boş sahifa</a></li>
                 <li><a href="#menu" class="nav-link">Menyu</a></li>
                 <li><a href="#about" class="nav-link">Biz haqimizda</a></li>
                 <li><a href="#contact" class="nav-link">Aloqa</a></li>
             </ul>
             <div class="nav-actions">
-                <div class="cart-icon" id="cartIcon">
-                    <i class="fas fa-shopping-cart"></i>
+                <button type="button" class="cart-icon" id="cartIcon" aria-label="Savatça" aria-controls="cartSidebar">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                     <span id="cartCount">0</span>
-                </div>
-                <div class="hamburger" id="hamburger">
+                </button>
+                <button type="button" class="hamburger" id="hamburger" aria-label="Menyu" aria-controls="navMenu" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
+                </button>
             </div>
         </div>
     </div>
@@ -51,35 +56,35 @@
                 <p>Eng sifatli ingredientlardan tayyorlangan mazali taomlar. Har bir ta'm — bu zavq!</p>
                 <div class="hero-buttons">
                     <a href="#menu" class="btn btn-primary">
-                        <i class="fas fa-utensils"></i> Menyuni ko'rish
+                        <i class="fas fa-utensils"></i> Menyuni köriş
                     </a>
                     <a href="#contact" class="btn btn-outline">
-                        <i class="fas fa-phone-alt"></i> Bron qilish
+                        <i class="fas fa-phone-alt"></i> Bron qiliş
                     </a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
-                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-number" id="dishCount" data-target="33">0</div>
                         <div class="stat-label">Taomlar</div>
                     </div>
                     <div class="stat">
                         <div class="stat-number" data-target="15">0</div>
-                        <div class="stat-label">Oshpazlar</div>
+                        <div class="stat-label">Oşpazlar</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number" data-target="5000">0</div>
+                        <div class="stat-number" data-target="5000" data-suffix="+">0</div>
                         <div class="stat-label">Mijozlar</div>
                     </div>
                 </div>
             </div>
             <div class="hero-image">
                 <div class="hero-main-image">
-                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=400&fit=crop" alt="Food">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=400&fit=crop" alt="FoodMaster taomlari" width="400" height="400">
                 </div>
-                <div class="floating-food food-1">🍕</div>
-                <div class="floating-food food-2">🍔</div>
-                <div class="floating-food food-3">🍜</div>
-                <div class="floating-food food-4">🥗</div>
+                <div class="floating-food food-1" aria-hidden="true">🍕</div>
+                <div class="floating-food food-2" aria-hidden="true">🍔</div>
+                <div class="floating-food food-3" aria-hidden="true">🍜</div>
+                <div class="floating-food food-4" aria-hidden="true">🥗</div>
             </div>
         </div>
     </div>
@@ -89,7 +94,7 @@
 <section class="categories">
     <div class="container">
         <div class="categories-grid" id="categoriesGrid">
-            <!-- Categories will be injected -->
+            <!-- Categories are rendered by script.js -->
         </div>
     </div>
 </section>
@@ -99,19 +104,19 @@
     <div class="container">
         <div class="section-header">
             <span class="section-tag">Maxsus taklif</span>
-            <h2>Eng <span class="gradient-text">mashhur</span> taomlar</h2>
-            <p>Bizning eng ko'p buyurtma qilinadigan taomlarimiz</p>
+            <h2>Eng <span class="gradient-text">maşhur</span> taomlar</h2>
+            <p>Bizning eng köp buyurtma qilinadigan taomlarimiz</p>
         </div>
-        <div class="menu-filters">
-            <button class="filter-btn active" data-category="all">Barchasi</button>
-            <button class="filter-btn" data-category="breakfast">Nonushta</button>
-            <button class="filter-btn" data-category="lunch">Tushlik</button>
-            <button class="filter-btn" data-category="dinner">Kechki ovqat</button>
-            <button class="filter-btn" data-category="drinks">Ichimliklar</button>
-            <button class="filter-btn" data-category="desserts">Shirinliklar</button>
+        <div class="menu-filters" role="group" aria-label="Kategoriya filtri">
+            <button class="filter-btn active" data-category="all">Barçasi</button>
+            <button class="filter-btn" data-category="breakfast">Nonuşta</button>
+            <button class="filter-btn" data-category="lunch">Tuşlik</button>
+            <button class="filter-btn" data-category="dinner">Keçki ovqat</button>
+            <button class="filter-btn" data-category="drinks">Içimliklar</button>
+            <button class="filter-btn" data-category="desserts">Şirinliklar</button>
         </div>
         <div class="menu-grid" id="menuGrid">
-            <!-- Menu items will be injected -->
+            <!-- Menu items are rendered by script.js -->
         </div>
     </div>
 </section>
@@ -121,12 +126,12 @@
     <div class="container">
         <div class="about-wrapper">
             <div class="about-image">
-                <img src="https://images.unsplash.com/photo-1556910104-0e8d9f8e7c3d?w=500&h=400&fit=crop" alt="Chef">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=500&h=400&fit=crop" alt="FoodMaster oşpazi" width="500" height="400" loading="lazy">
             </div>
             <div class="about-content">
                 <div class="section-tag">Biz haqimizda</div>
-                <h2>Eng yaxshi <span class="gradient-text">oshpazlar</span> bilan</h2>
-                <p>FoodMaster — bu 2015-yildan beri o'z mijozlariga sifatli va mazali taomlarni yetkazib beruvchi kompaniya. Biz faqat eng yangi va sifatli mahsulotlardan foydalanamiz.</p>
+                <h2>Eng yaxşi <span class="gradient-text">oşpazlar</span> bilan</h2>
+                <p>FoodMaster — bu 2015-yildan beri öz mijozlariga sifatli va mazali taomlarni yetkazib beruvchi kompaniya. Biz faqat eng yangi va sifatli mahsulotlardan foydalanamiz.</p>
                 <div class="about-features">
                     <div class="feature">
                         <i class="fas fa-check-circle"></i>
@@ -134,7 +139,7 @@
                     </div>
                     <div class="feature">
                         <i class="fas fa-truck"></i>
-                        <span>Tez yetkazib berish</span>
+                        <span>Tez yetkazib beriş</span>
                     </div>
                     <div class="feature">
                         <i class="fas fa-star"></i>
@@ -152,13 +157,13 @@
         <div class="contact-wrapper">
             <div class="contact-info">
                 <div class="section-tag">Aloqa</div>
-                <h2>Biz bilan <span class="gradient-text">bog'laning</span></h2>
-                <p>Buyurtma berish yoki savollaringiz uchun</p>
+                <h2>Biz bilan <span class="gradient-text">boğlaning</span></h2>
+                <p>Buyurtma beriş yoki savollaringiz uçun</p>
                 <div class="info-item">
                     <i class="fas fa-map-marker-alt"></i>
                     <div>
                         <h4>Manzil</h4>
-                        <p>Toshkent sh., Amir Temur ko'chasi 15</p>
+                        <p>Toşkent ş., Amir Temur köçasi 15</p>
                     </div>
                 </div>
                 <div class="info-item">
@@ -178,34 +183,34 @@
                 <div class="info-item">
                     <i class="fas fa-clock"></i>
                     <div>
-                        <h4>Ish vaqti</h4>
-                        <p>Dushanba - Yakshanba: 09:00 - 22:00</p>
+                        <h4>Iş vaqti</h4>
+                        <p>Duşanba - Yakşanba: 09:00 - 22:00</p>
                     </div>
                 </div>
                 <div class="social-icons">
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-telegram"></i></a>
-                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="contact-form">
-                <form id="contactForm">
+                <form id="contactForm" novalidate>
                     <div class="form-group">
-                        <input type="text" id="name" placeholder="Ismingiz" required>
+                        <input type="text" id="name" name="name" placeholder="Ismingiz" aria-label="Ismingiz" autocomplete="name" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" id="email" placeholder="Email" required>
+                        <input type="email" id="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
                     </div>
                     <div class="form-group">
-                        <input type="tel" id="phone" placeholder="Telefon raqam">
+                        <input type="tel" id="phone" name="phone" placeholder="Telefon raqam (+998 90 123 45 67)" aria-label="Telefon raqam" autocomplete="tel">
                     </div>
                     <div class="form-group">
-                        <textarea id="message" rows="4" placeholder="Xabaringiz..."></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="Xabaringiz..." aria-label="Xabaringiz" required></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">
-                        <i class="fas fa-paper-plane"></i> Yuborish
+                        <i class="fas fa-paper-plane"></i> Yuboriş
                     </button>
-                    <div id="formMessage" class="form-message"></div>
+                    <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
                 </form>
             </div>
         </div>
@@ -213,30 +218,30 @@
 </section>
 
 <!-- Cart Sidebar -->
-<div class="cart-sidebar" id="cartSidebar">
+<aside class="cart-sidebar" id="cartSidebar" aria-label="Savatça" aria-hidden="true">
     <div class="cart-header">
-        <h3><i class="fas fa-shopping-cart"></i> Savatcha</h3>
-        <button class="cart-close" id="cartClose">&times;</button>
+        <h3><i class="fas fa-shopping-cart" aria-hidden="true"></i> Savatça</h3>
+        <button type="button" class="cart-close" id="cartClose" aria-label="Yopiş">&times;</button>
     </div>
     <div class="cart-items" id="cartItems">
-        <div class="cart-empty">Savatcha bo'sh</div>
+        <div class="cart-empty">Savatça böş</div>
     </div>
     <div class="cart-footer">
         <div class="cart-total">
             <span>Jami:</span>
-            <span id="cartTotal">0 so'm</span>
+            <span id="cartTotal">0 söm</span>
         </div>
-        <button class="btn btn-primary w-100" id="checkoutBtn">
-            <i class="fas fa-credit-card"></i> Buyurtma berish
+        <button type="button" class="btn btn-primary w-100" id="checkoutBtn">
+            <i class="fas fa-credit-card"></i> Buyurtma beriş
         </button>
     </div>
-</div>
+</aside>
 
 <!-- Overlay -->
 <div class="overlay" id="overlay"></div>
 
 <!-- Toast -->
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- Footer -->
 <footer class="footer">
@@ -245,25 +250,25 @@
             <div class="footer-logo">
                 <i class="fas fa-utensils"></i>
                 <span>Food<span class="accent">Master</span></span>
-                <p>Eng mazali taomlar siz uchun</p>
+                <p>Eng mazali taomlar siz uçun</p>
             </div>
             <div class="footer-links">
                 <h4>Menyu</h4>
                 <ul>
-                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#home">Boş sahifa</a></li>
                     <li><a href="#menu">Menyu</a></li>
                     <li><a href="#about">Biz haqimizda</a></li>
                     <li><a href="#contact">Aloqa</a></li>
                 </ul>
             </div>
             <div class="footer-hours">
-                <h4>Ish vaqti</h4>
-                <p><i class="far fa-clock"></i> Dush - Yak: 09:00 - 22:00</p>
-                <p><i class="fas fa-truck"></i> Yetkazib berish: 30-40 daqiqa</p>
+                <h4>Iş vaqti</h4>
+                <p><i class="far fa-clock"></i> Duş - Yak: 09:00 - 22:00</p>
+                <p><i class="fas fa-truck"></i> Yetkazib beriş: 30-40 daqiqa</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 FoodMaster. Barcha huquqlar himoyalangan.</p>
+            <p>&copy; <span id="year">2026</span> FoodMaster. Barça huquqlar himoyalangan.</p>
         </div>
     </div>
 </footer>
